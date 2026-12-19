@@ -1,0 +1,20 @@
+name: inputs_kit
+
+description: Shared widget kit containing Seha clock dial, clickable field, date field widgets (reusable across projects).
+
+publish_to: none
+
+environment:
+  sdk: ^3.0.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
