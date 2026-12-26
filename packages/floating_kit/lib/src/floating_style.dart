@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -19,11 +20,16 @@ class FloatingStyleScope extends StatelessWidget {
   const FloatingStyleScope({
     super.key,
     required this.style,
+    this.onGlassDetail,
     required this.child,
   });
 
   /// The style to use.
   final FloatingStyle style;
+
+  /// Called with the new level of detail, such as "standard", when the glass
+  /// adjusts itself to the speed of the phone. For measuring.
+  final ValueChanged<String>? onGlassDetail;
 
   /// The part of the app that uses it, usually all of it.
   final Widget child;
@@ -41,6 +47,17 @@ class FloatingStyleScope extends StatelessWidget {
     child: LiquidGlassWidgets.wrap(
       // Lowers glass detail by itself on phones that cannot keep up.
       adaptiveQuality: true,
+      adaptiveConfig: GlassAdaptiveScopeConfig(
+        // The full detail costs more than one frame on many Android phones, and
+        // the scope only notices after a few seconds of stutter.
+        maxQuality: defaultTargetPlatform == TargetPlatform.android
+            ? GlassQuality.standard
+            : GlassQuality.premium,
+        // Otherwise it is content with 60 frames a second on faster screens.
+        adaptToDisplayRefreshRate: true,
+        frostStep: true,
+        onQualityChanged: (_, to) => onGlassDetail?.call(to.name),
+      ),
       brightnessResolver: Theme.maybeBrightnessOf,
       child: child,
     ),

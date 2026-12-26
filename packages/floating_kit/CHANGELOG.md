@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Glass uses the lighter shader on Android, and keeps up with screens faster than 60 Hz.
+- `FloatingStyleScope.onGlassDetail` tells which level of detail the glass has settled on.
+
 ## 0.2.0
 
 - `showFloatingSheet` closes when pulled down from anywhere on it, also when its content scrolls. A short bar at its top shows this.
