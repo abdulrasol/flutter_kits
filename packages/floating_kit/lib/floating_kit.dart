@@ -2,5 +2,6 @@
 library;
 
 export 'src/floating_controls.dart';
+export 'src/floating_sheet.dart';
 export 'src/floating_style.dart';
 export 'src/pressable.dart';

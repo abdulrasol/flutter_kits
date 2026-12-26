@@ -1,3 +1,5 @@
+import 'dart:ui' show PointerDeviceKind;
+
 import 'package:floating_kit/floating_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -77,6 +79,75 @@ void main() {
         await tester.tap(find.text('Close'));
         await tester.pumpAndSettle();
         expect(result, 'done');
+      });
+
+      Future<void> openRows(WidgetTester tester, int rows) async {
+        await show(
+          tester,
+          Builder(
+            builder: (context) => Pressable(
+              onTap: () => showFloatingSheet<void>(
+                context,
+                builder: (_) => Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < rows; i++)
+                      SizedBox(height: 60, child: Text('Row $i')),
+                  ],
+                ),
+              ),
+              child: const Text('Open'),
+            ),
+          ),
+        );
+        await tester.tap(find.text('Open'));
+        await tester.pumpAndSettle();
+      }
+
+      for (final kind in [PointerDeviceKind.touch, PointerDeviceKind.mouse]) {
+        testWidgets('pulling a sheet down closes it, by ${kind.name}', (
+          tester,
+        ) async {
+          await openRows(tester, 4);
+          await tester.timedDragFrom(
+            tester.getCenter(find.text('Row 1')),
+            const Offset(0, 40),
+            const Duration(seconds: 1),
+          );
+          await tester.pumpAndSettle();
+          expect(find.text('Row 1'), findsOneWidget);
+          await tester.drag(
+            find.text('Row 1'),
+            const Offset(0, 200),
+            kind: kind,
+          );
+          await tester.pumpAndSettle();
+          expect(find.text('Row 1'), findsNothing);
+        });
+      }
+
+      testWidgets('a quick flick is enough', (tester) async {
+        await openRows(tester, 4);
+        await tester.fling(find.text('Row 1'), const Offset(0, 60), 1200);
+        await tester.pumpAndSettle();
+        expect(find.text('Row 1'), findsNothing);
+      });
+
+      testWidgets('a tall sheet scrolls first, and closes from its top', (
+        tester,
+      ) async {
+        await openRows(tester, 40);
+        final top = tester.getTopLeft(find.text('Row 0')).dy;
+        await tester.dragFrom(const Offset(400, 400), const Offset(0, -300));
+        await tester.pumpAndSettle();
+        expect(tester.getTopLeft(find.text('Row 0')).dy, lessThan(top - 200));
+        await tester.dragFrom(const Offset(400, 200), const Offset(0, 200));
+        await tester.pumpAndSettle();
+        expect(find.text('Row 0'), findsOneWidget);
+        // The rest of the way to the top, and on.
+        await tester.dragFrom(const Offset(400, 100), const Offset(0, 480));
+        await tester.pumpAndSettle();
+        expect(find.text('Row 0'), findsNothing);
       });
     });
   }

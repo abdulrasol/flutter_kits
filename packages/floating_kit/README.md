@@ -16,7 +16,7 @@ a particular app.
 | `FloatingRoundButton` | a round icon button, such as back or info |
 | `FloatingSegments` | a row of choices with a sliding highlight |
 | `FloatingSurface` | an empty panel, for your own content |
-| `showFloatingSheet` | a panel that rises from the bottom and moves up with the keyboard |
+| `showFloatingSheet` | a panel that rises from the bottom, moves up with the keyboard, and closes when pulled down |
 | `Pressable` | any widget as a button that sinks slightly under the finger, with haptics |
 
 ## Install
