@@ -74,6 +74,7 @@ class FloatingRoundButton extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.onPressed,
+    this.scrolls = false,
   });
 
   /// The icon to show.
@@ -85,10 +86,15 @@ class FloatingRoundButton extends StatelessWidget {
   /// Called on tap.
   final VoidCallback onPressed;
 
+  /// Whether the button is part of a page and scrolls with it, rather than
+  /// floating over it. It is then opaque in every style: glass has nothing to
+  /// show there, and is costly to draw while it moves.
+  final bool scrolls;
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    if (FloatingStyleScope.of(context) == FloatingStyle.glass) {
+    if (!scrolls && FloatingStyleScope.of(context) == FloatingStyle.glass) {
       return GlassIconButton(
         icon: Icon(icon),
         iconColor: scheme.onSurface,
@@ -108,7 +114,7 @@ class FloatingRoundButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: scheme.surfaceContainer,
           shape: BoxShape.circle,
-          boxShadow: _shadows,
+          boxShadow: scrolls ? null : _shadows,
         ),
         child: Icon(icon, size: 22, color: scheme.onSurface),
       ),
@@ -144,9 +150,8 @@ class FloatingSegments extends StatelessWidget {
       segments: [for (final label in labels) GlassSegment(label: label)],
       selectedIndex: selected,
       onSegmentSelected: onSelected,
-      quality: FloatingStyleScope.of(context) == FloatingStyle.glass
-          ? null
-          : GlassQuality.minimal,
+      // It lies on a page or a panel, where glass has nothing to show.
+      quality: GlassQuality.minimal,
       backgroundColor: theme.colorScheme.surfaceContainerHigh,
       selectedTextStyle: style,
       unselectedTextStyle: style.copyWith(

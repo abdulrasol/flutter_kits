@@ -1,6 +1,6 @@
 name: floating_kit
 description: Floating tab bar, round button, segments and sheet for phone apps, in Liquid Glass or a clean opaque style. Flutter UI, no localization, no app specifics.
-version: 0.2.1
+version: 0.2.2
 publish_to: none
 
 environment:

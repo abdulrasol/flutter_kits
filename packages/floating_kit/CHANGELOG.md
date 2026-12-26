@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2
+
+- `FloatingRoundButton.scrolls` draws the button opaque, for buttons that are part of a scrolling page.
+- `FloatingSegments` no longer runs a shader, as it lies on a plain background.
+
 ## 0.2.1
 
 - Glass uses the lighter shader on Android, and keeps up with screens faster than 60 Hz.
