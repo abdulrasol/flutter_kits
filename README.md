@@ -7,6 +7,7 @@ Shared Dart / Flutter libraries used across apps. Each package lives in `package
 | [`geo_kit`](packages/geo_kit) | Countries, ISO codes, names, flags, dial codes, currencies and Iraqi provinces. Pure Dart. |
 | [`dio_kit`](packages/dio_kit) | Dio-based API client: token handling, response envelopes, cursor paging, error classification, redacted logging, small cache. Pure Dart + Dio. |
 | [`inputs_kit`](packages/inputs_kit) | Reusable date/time input widgets: `InputDateField`, `InputClickableField`, `InputClockDial`, `InputPickBox`. Flutter UI. |
+| [`floating_kit`](packages/floating_kit) | Floating tab bar, round button, segments and sheet, in Liquid Glass or a clean opaque style. Flutter UI. |
 
 ## Use
 
@@ -26,6 +27,11 @@ dependencies:
     git:
       url: https://github.com/abdulrasol/flutter_kits.git
       path: packages/inputs_kit
+      ref: main
+  floating_kit:
+    git:
+      url: https://github.com/abdulrasol/flutter_kits.git
+      path: packages/floating_kit
       ref: main
 ```
 
