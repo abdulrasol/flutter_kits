@@ -271,7 +271,8 @@ class _CleanTab extends StatelessWidget {
 
 /// Shows [builder] in a floating panel that rises from the bottom.
 ///
-/// The panel moves up with the keyboard.
+/// The panel moves up with the keyboard, and scrolls when its content is taller
+/// than the screen.
 Future<T?> showFloatingSheet<T>(
   BuildContext context, {
   required WidgetBuilder builder,
@@ -284,7 +285,7 @@ Future<T?> showFloatingSheet<T>(
   builder: (context) => Padding(
     padding: EdgeInsets.fromLTRB(
       12,
-      12,
+      12 + MediaQuery.viewPaddingOf(context).top,
       12,
       12 +
           MediaQuery.viewInsetsOf(context).bottom +
@@ -293,7 +294,7 @@ Future<T?> showFloatingSheet<T>(
     child: FloatingSurface(
       radius: 34,
       padding: const EdgeInsets.all(24),
-      child: builder(context),
+      child: SingleChildScrollView(child: builder(context)),
     ),
   ),
 );
