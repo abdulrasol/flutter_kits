@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3
+
+- `FloatingSurface.tint` sets how much background colour is in the glass. With 0 it looks like the round buttons.
+- `Pressable` is always an item of its own for screen readers.
+
 ## 0.2.2
 
 - `FloatingRoundButton.scrolls` draws the button opaque, for buttons that are part of a scrolling page.

@@ -42,6 +42,7 @@ class _PressableState extends State<Pressable> {
   Widget build(BuildContext context) {
     final still = MediaQuery.disableAnimationsOf(context);
     return Semantics(
+      container: true,
       button: true,
       selected: widget.selected,
       label: widget.label,

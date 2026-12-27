@@ -19,6 +19,7 @@ class FloatingSurface extends StatelessWidget {
     required this.child,
     required this.radius,
     this.padding = EdgeInsets.zero,
+    this.tint = 0.8,
   });
 
   /// What the panel holds.
@@ -30,12 +31,18 @@ class FloatingSurface extends StatelessWidget {
   /// Space between the edge and [child].
   final EdgeInsets padding;
 
+  /// How much of the background colour is in the glass, from 0 to 1. With 0 it
+  /// looks like a [FloatingRoundButton]; more keeps long text readable.
+  final double tint;
+
   @override
   Widget build(BuildContext context) {
     if (FloatingStyleScope.of(context) == FloatingStyle.glass) {
       return GlassContainer(
         useOwnLayer: true,
-        settings: _tinted(context, 0.8),
+        settings: tint == 0
+            ? LiquidGlassSettings.ios27(context)
+            : _tinted(context, tint),
         shape: LiquidRoundedSuperellipse(borderRadius: radius),
         padding: padding,
         child: child,

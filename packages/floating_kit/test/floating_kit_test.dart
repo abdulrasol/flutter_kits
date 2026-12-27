@@ -57,6 +57,30 @@ void main() {
         expect(taps, 1);
       });
 
+      testWidgets('a panel can look like the round buttons', (tester) async {
+        await show(
+          tester,
+          const FloatingSurface(radius: 20, tint: 0, child: Text('Today')),
+        );
+        expect(find.text('Today'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('a lone button is an item of its own', (tester) async {
+        await show(
+          tester,
+          Pressable(
+            label: 'Cup',
+            onTap: () {},
+            child: const SizedBox.square(dimension: 48),
+          ),
+        );
+        expect(
+          tester.getSize(find.bySemanticsLabel('Cup')),
+          const Size.square(48),
+        );
+      });
+
       testWidgets('sheet opens and returns a value', (tester) async {
         String? result;
         await show(
