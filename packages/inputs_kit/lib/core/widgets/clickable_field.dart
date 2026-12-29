@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A rounded, tappable pill field showing a label above a value with a
 /// trailing icon — used for date/time pickers and other tap-to-edit fields.

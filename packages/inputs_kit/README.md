@@ -4,6 +4,14 @@ Reusable date/time and inline-edit input widgets for Flutter. No app-specific th
 localization dependency: pass your own localized strings and the widgets use
 `Theme.of(context)` colors/tokens provided by your app.
 
+## Requirements
+
+Flutter 3.47 or newer. The widgets are built on
+[`material_ui`](https://pub.dev/packages/material_ui), so your app must use it
+too (`MaterialApp` and `ThemeData` from `material_ui`, not from
+`package:flutter/material.dart`). In an app on the old library the widgets do
+not see your theme, and some fail to build.
+
 ## Install
 
 ```yaml

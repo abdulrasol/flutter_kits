@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// An analog clock that also picks: tap or drag to set the hour or the minute,
 /// whichever [pickingMinute] says. The hands glide to each new time, and cast

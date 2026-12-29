@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Breakpoints for the responsive layout system.
 abstract final class Breakpoints {

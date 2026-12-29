@@ -5,12 +5,14 @@ description: Shared widget kit containing Seha clock dial, clickable field, date
 publish_to: none
 
 environment:
-  sdk: ^3.0.0
+  sdk: ^3.13.0
+  flutter: '>=3.47.0'
 
 dependencies:
   flutter:
     sdk: flutter
   intl: ^0.20.2
+  material_ui: ^1.0.0
 
 dev_dependencies:
   flutter_test:
