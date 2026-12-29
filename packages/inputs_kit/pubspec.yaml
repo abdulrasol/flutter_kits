@@ -1,6 +1,6 @@
 name: inputs_kit
 
-description: Shared widget kit containing Seha clock dial, clickable field, date field widgets (reusable across projects).
+description: Shared widget kit containing Seha clock dial, clickable field, date field and inline edit widgets (reusable across projects).
 
 publish_to: none
 

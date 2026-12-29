@@ -2,11 +2,53 @@
 
 Shared Dart / Flutter libraries used across apps. Each package lives in `packages/` and can be used as a git dependency.
 
-| Package | What it is |
+| Package | Type | Short description |
+| :-- | :-- | :-- |
+| [`geo_kit`](packages/geo_kit) | Pure Dart | Countries, flags, dial codes, currencies and Iraqi provinces. |
+| [`dio_kit`](packages/dio_kit) | Pure Dart + Dio | API client for any REST backend. |
+| [`inputs_kit`](packages/inputs_kit) | Flutter UI | Date, time and inline-edit input widgets. |
+
+## What each kit contains
+
+### geo_kit
+
+Country data with no network and no dependencies. [Full documentation](packages/geo_kit/README.md)
+
+| Contains | Short description |
 | :-- | :-- |
-| [`geo_kit`](packages/geo_kit) | Countries, ISO codes, names, flags, dial codes, currencies and Iraqi provinces. Pure Dart. |
-| [`dio_kit`](packages/dio_kit) | Dio-based API client: token handling, response envelopes, cursor paging, error classification, redacted logging, small cache. Pure Dart + Dio. |
-| [`inputs_kit`](packages/inputs_kit) | Reusable date/time input widgets: `InputDateField`, `InputClickableField`, `InputClockDial`, `InputPickBox`. Flutter UI. |
+| `Countries` | All countries; look up by ISO code, dial code or free text. |
+| `Country` | One country: ISO code, names (Arabic, English, native), flag, dial code. |
+| `Currency` | A country's currency: code, symbol, Arabic and English names. |
+| `City` | The Iraqi provinces. |
+
+### dio_kit
+
+One API client with the parts every backend needs. [Full documentation](packages/dio_kit/README.md)
+
+| Contains | Short description |
+| :-- | :-- |
+| `ApiClient`, `DioApiClient`, `ApiConfig` | Make calls; every HTTP answer comes back as an `ApiResponse`. |
+| `ResponseParser` | Unwraps response envelopes (`DataErrorEnvelopeParser`, `StatusEnvelopeParser`, `RawBodyParser`). |
+| `AuthInterceptor`, `TokenProvider` | Adds the token and retries once after a 401. |
+| `ApiErrorKind`, `ApiException`, `AppError` | Sorts errors; your app supplies the text. |
+| `ApiLogger`, `PrintApiLogger` | Call logs with secrets hidden. |
+| `CursorPage` | Cursor paging. |
+| `CachedFetcher`, `KeyValueStore` | Small cache: show the saved value, then refresh. |
+
+### inputs_kit
+
+Widgets that use your app's theme and localized strings. [Full documentation](packages/inputs_kit/README.md)
+
+| Contains | Short description |
+| :-- | :-- |
+| `InputDateField` | Day / month / year boxes: type or pick. |
+| `InputClickableField` | Tappable pill showing a title and value, for pickers. |
+| `InputClockDial` | Analog dial to pick an hour or minute. |
+| `InputPickBox` | The low-level pick box behind `InputDateField`. |
+| `InputInlineEdit`, `InputInlineField` | A capsule that edits its value in place: text, numbers or choices. |
+| `ResponsiveBuilder`, `Breakpoints` | Different layouts for phone, tablet and desktop. |
+| `AppSpacing`, `AppGap`, `AppRadius`, `AppFontSize`, `AppDuration`, `AppSize` | Design tokens used by the widgets. |
+| `westernDigits`, `parseDouble`, `parseInt`, `context.digits` | Handle Arabic and Western digits. |
 
 ## Use
 
@@ -69,4 +111,5 @@ class _AppointmentDatePickerState extends State<AppointmentDatePicker> {
 See [`packages/inputs_kit/README.md`](packages/inputs_kit/README.md) for
 `InputClickableField` and `InputClockDial` examples and props.
 
-New shared packages (UI widgets, etc.) are added as new folders under `packages/`.
+New shared packages (UI widgets, etc.) are added as new folders under `packages/`
+and documented as described in [AGENTS.md](AGENTS.md).

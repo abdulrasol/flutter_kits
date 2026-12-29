@@ -1,6 +1,6 @@
 # inputs_kit
 
-Reusable date/time input widgets for Flutter. No app-specific theme or
+Reusable date/time and inline-edit input widgets for Flutter. No app-specific theme or
 localization dependency: pass your own localized strings and the widgets use
 `Theme.of(context)` colors/tokens provided by your app.
 
@@ -88,6 +88,53 @@ InputClockDial(
 
 Low-level box used by `InputDateField` (also exported for custom pickers). It
 shows an autocomplete popup on desktop/tablet and a bottom sheet on phones.
+
+### InputInlineEdit
+
+A capsule that turns into its own editor where it stands: one or more text or
+number boxes saved with ✓ or Enter, or a set of choices saved by picking one.
+✕ or Escape leaves things as they were. An unchanged value is not saved.
+
+```dart
+InputInlineEdit(
+  icon: Icons.monitor_weight_outlined,
+  tooltip: 'Edit weight',     // localize in your app
+  label: 'Weight',
+  unit: 'kg',
+  fields: [
+    InputInlineField(
+      initial: weight,
+      // Also accepts digits from an Arabic keyboard.
+      allow: RegExp(r'[0-9٠-٩۰-۹.٫]'),
+    ),
+  ],
+  onSave: (values) async {
+    final text = values.first;
+    if (text.isNotEmpty && parseDouble(text) == null) return false;
+    await saveWeight(parseDouble(text));
+    return true;
+  },
+  child: Text('Weight $weight kg'),
+);
+
+InputInlineEdit(
+  icon: Icons.wc,
+  tooltip: 'Edit sex',
+  choices: const {'m': 'Male', 'f': 'Female'}, // stored value → label
+  selected: sex,
+  onSave: (values) async {
+    await saveSex(values.first);
+    return true;
+  },
+  child: Text(sexLabel),
+);
+```
+
+`onSave` gets one trimmed string per field (or the picked choice). Returning
+`false`, or throwing, keeps the editor open and marks it invalid, so it can be
+tried again (a thrown error is reported through `FlutterError`). Set `enabled: false` to
+show only `child`. For a free-text box, set
+`keyboardType: TextInputType.text`, `allow: RegExp(r'.')` and a wider `width`.
 
 ## Fonts and digits
 
