@@ -1,4 +1,4 @@
-library inputs_kit;
+library;
 
 export 'core/theme/app_tokens.dart';
 export 'core/utils/localized_digits.dart';
