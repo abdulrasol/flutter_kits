@@ -85,7 +85,7 @@ class _InputClockDialState extends State<InputClockDial> {
         tween: Tween(end: turns),
         duration: const Duration(milliseconds: 250),
         curve: Curves.easeOutCubic,
-        builder: (_, value, __) => builder(value),
+        builder: (_, value, _) => builder(value),
       );
 
   @override
@@ -114,20 +114,20 @@ class _InputClockDialState extends State<InputClockDial> {
             tween: Tween(end: widget.pickingMinute ? 1 : 0),
             duration: const Duration(milliseconds: 350),
             curve: Curves.easeOutBack,
-            builder: (_, lift, __) => ValueListenableBuilder<Offset?>(
+            builder: (_, lift, _) => ValueListenableBuilder<Offset?>(
               valueListenable: _light,
               // Retargeting on every move makes the hand trail the mouse
               // and settle softly.
-              builder: (_, mouse, __) => TweenAnimationBuilder<Offset>(
+              builder: (_, mouse, _) => TweenAnimationBuilder<Offset>(
                 tween: Tween(end: _pull(mouse)),
                 duration: const Duration(milliseconds: 450),
                 curve: Curves.easeOutBack,
-                builder: (_, pull, __) => TweenAnimationBuilder<double>(
+                builder: (_, pull, _) => TweenAnimationBuilder<double>(
                   // Hands lift only while the mouse is over the clock.
                   tween: Tween(end: mouse == null ? 0 : 1),
                   duration: const Duration(milliseconds: 250),
                   curve: Curves.easeOut,
-                  builder: (_, hover, __) => _animated(
+                  builder: (_, hover, _) => _animated(
                     _minute,
                     (minute) => CustomPaint(
                       size: Size.square(widget.size),

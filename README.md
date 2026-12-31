@@ -7,6 +7,7 @@ Shared Dart / Flutter libraries used across apps. Each package lives in `package
 | [`geo_kit`](packages/geo_kit) | Pure Dart | Countries, flags, dial codes, currencies and Iraqi provinces. |
 | [`dio_kit`](packages/dio_kit) | Pure Dart + Dio | API client for any REST backend. |
 | [`inputs_kit`](packages/inputs_kit) | Flutter UI | Date, time and inline-edit input widgets. |
+| [`floating_kit`](packages/floating_kit) | Flutter UI | Floating tab bar, round button, segments and sheet, in Liquid Glass or a clean opaque style. |
 
 ## What each kit contains
 
@@ -50,6 +51,25 @@ Widgets that use your app's theme and localized strings. [Full documentation](pa
 | `AppSpacing`, `AppGap`, `AppRadius`, `AppFontSize`, `AppDuration`, `AppSize` | Design tokens used by the widgets. |
 | `westernDigits`, `parseDouble`, `parseInt`, `context.digits` | Handle Arabic and Western digits. |
 
+### floating_kit
+
+Controls that float over the content. [Full documentation](packages/floating_kit/README.md)
+
+| Contains | Short description |
+| :-- | :-- |
+| `FloatingStyleScope` | Switches everything below it between Liquid Glass and a clean opaque style. |
+| `FloatingTabBar`, `floatingTabBarClearance` | Main tab bar, and the space to leave under a list. |
+| `FloatingRoundButton` | Round icon button. |
+| `FloatingSegments` | A row of choices with a sliding highlight. |
+| `FloatingSurface` | An empty panel for your own content. |
+| `showFloatingSheet` | Bottom sheet that closes when pulled down. |
+| `Pressable` | Makes any widget a button that sinks under the finger. |
+
+New apps can also use [`frosted_ui_kit`](https://github.com/abdulrasol/frosted_ui_kit), which is becoming the one
+interface kit. `floating_kit` stays here. The
+[migration guide](https://github.com/abdulrasol/frosted_ui_kit/blob/main/doc/MIGRATING_FROM_FLOATING_KIT.md)
+shows what can move today.
+
 ## Use
 
 ```yaml
@@ -68,6 +88,11 @@ dependencies:
     git:
       url: https://github.com/abdulrasol/flutter_kits.git
       path: packages/inputs_kit
+      ref: main
+  floating_kit:
+    git:
+      url: https://github.com/abdulrasol/flutter_kits.git
+      path: packages/floating_kit
       ref: main
 ```
 
